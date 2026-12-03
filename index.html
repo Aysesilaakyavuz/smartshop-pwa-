@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7f1d1d">
+  <meta name="description" content="DummyJSON API destekli bordo temalı ürün kataloğu PWA">
+  <title>SmartShop PWA</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>silashop</h1>
+        <p>Akıllı Ürün Kataloğu</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="cartToggleBtn" type="button" class="cart-btn" aria-expanded="false">
+          Sepet (<span id="cartCount">0</span>)
+        </button>
+        <button id="themeBtn" type="button" class="ghost-btn" aria-label="Tema değiştir">
+          Koyu Tema
+        </button>
+        <button id="installBtn" type="button" class="install-btn" hidden>
+          Uygulamayı Yükle
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="connectionStatus" class="status" role="status"></div>
+
+    <section id="cartPanel" class="cart-panel" hidden aria-label="Alışveriş sepeti">
+      <div class="cart-header">
+        <h2>Sepet</h2>
+        <div class="cart-header-actions">
+          <button id="clearCartBtn" type="button" class="secondary-btn">Sepeti Temizle</button>
+          <button id="closeCartBtn" type="button" class="ghost-dark-btn">Kapat ✕</button>
+        </div>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-footer">
+        <strong>Toplam: <span id="cartTotal">$0.00</span></strong>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Ürün filtreleme ve arama">
+      <div class="search-row">
+        <input
+          type="search"
+          id="searchInput"
+          aria-label="Ürün ara"
+          placeholder="Ürün adına göre ara..."
+        >
+        <button id="refreshBtn" type="button">Yenile</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="select-wrap">
+          <span class="select-label">Kategoriler</span>
+          <select id="categorySelect" aria-label="Kategori seç">
+            <option value="all">Tüm Kategoriler</option>
+          </select>
+        </div>
+
+        <div class="select-wrap">
+          <span class="select-label">Filtrele</span>
+          <select id="sortSelect" aria-label="Sıralama seç">
+            <option value="default">Varsayılan</option>
+            <option value="price-asc">En Düşükten En Yükseğe</option>
+            <option value="price-desc">En Yüksekten En Düşüğe</option>
+            <option value="rating-desc">En Yüksek Puan</option>
+          </select>
+        </div>
+
+        <button id="favFilterBtn" type="button" class="secondary-btn" aria-pressed="false">
+          Favoriler (<span id="favCount">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <p id="message" role="status">Ürünler yükleniyor...</p>
+
+    <section id="productList" class="product-grid" aria-label="Ürün listesi"></section>
+
+    <section id="detailView" class="detail-card" hidden aria-label="Ürün detayı">
+      <div class="detail-topbar">
+        <button id="backBtn" type="button">← Geri Dön</button>
+      </div>
+      <div id="productDetail"></div>
+    </section>
+  </main>
+
+  <footer>
+    SilaShop | PWA Laboratuvar Uygulaması KBU
+  </footer>
+</body>
+</html>
